@@ -1,0 +1,843 @@
+/* ==========================================================================
+   TOYDAY DESIGN SYSTEM — COMPONENTS
+   ========================================================================== */
+
+/* ---------- 1. BUTTONS & CHIPS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s var(--ease-spring), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--berry) 0%, var(--berry-deep) 100%);
+  color: var(--white-fixed);
+  box-shadow: 0 10px 24px -6px rgba(214, 36, 110, 0.42);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(214, 36, 110, 0.52);
+}
+
+.btn--sunshine {
+  background: linear-gradient(135deg, var(--sunshine) 0%, #ffb72b 100%);
+  color: var(--ink-fixed);
+  box-shadow: 0 10px 24px -8px rgba(255, 201, 60, 0.55);
+}
+
+.btn--sunshine:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(255, 201, 60, 0.65);
+}
+
+.btn--ghost {
+  background: var(--surface-card);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn--ghost:hover {
+  border-color: var(--berry);
+  color: var(--berry);
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  min-height: 2.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.btn--lg {
+  min-height: 3.375rem;
+  padding: 0.875rem 2rem;
+  font-size: 1.0625rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: var(--berry-tint);
+  color: var(--berry);
+  transform: translateY(-2px);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn__badge {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--berry);
+  color: var(--white-fixed);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+  border: 2px solid var(--cream);
+}
+
+/* ---------- 2. BADGES & TAGS ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.badge--mint {
+  background: var(--mint);
+  color: var(--ink-fixed);
+}
+
+.badge--sunshine {
+  background: var(--sunshine);
+  color: var(--ink-fixed);
+}
+
+.badge--berry {
+  background: var(--berry);
+  color: var(--white-fixed);
+}
+
+.badge--lavender {
+  background: var(--lavender-soft);
+  color: var(--ink);
+}
+
+/* ---------- 3. STICKY GLASS-BLUR HEADER & MOBILE DRAWER ---------- */
+.promo-strip {
+  background: linear-gradient(90deg, var(--berry-deep), var(--berry), var(--berry-deep));
+  color: var(--white-fixed);
+  text-align: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.promo-strip strong {
+  color: var(--sunshine);
+  font-weight: 700;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, var(--berry) 0%, var(--berry-deep) 100%);
+  color: var(--white-fixed);
+  box-shadow: 0 6px 14px -4px rgba(214, 36, 110, 0.45);
+}
+
+.site-nav {
+  display: none;
+}
+
+@media (min-width: 62rem) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+}
+
+.site-nav__link {
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  background: var(--berry-tint);
+  color: var(--berry);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+}
+
+@media (min-width: 62rem) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+/* CSS-only slide-in mobile drawer via checkbox hack */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.mobile-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 16, 51, 0.52);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.mobile-drawer__panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(86vw, 22rem);
+  padding: 1.5rem;
+  background: var(--cream);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-100%);
+  transition: transform 0.32s var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+#nav-drawer-toggle:checked ~ .mobile-drawer {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+#nav-drawer-toggle:checked ~ .mobile-drawer .mobile-drawer__backdrop {
+  opacity: 1;
+}
+
+#nav-drawer-toggle:checked ~ .mobile-drawer .mobile-drawer__panel {
+  transform: translateX(0);
+}
+
+.mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer__link:hover {
+  border-color: var(--berry);
+  color: var(--berry);
+}
+
+/* ---------- 4. SKELETON SHIMMER & RESPONSIVE MEDIA FRAME ---------- */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-soft);
+  background-image: linear-gradient(
+    110deg,
+    var(--surface-soft) 25%,
+    var(--surface-shimmer) 50%,
+    var(--surface-soft) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-smooth);
+}
+
+/* ---------- 5. ARCH PRODUCT CARD (Featured & Popular) ---------- */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, border-color 0.25s ease;
+}
+
+.product-card:hover {
+  border-color: var(--berry-tint-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.product-card__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1rem;
+}
+
+.product-card--arch .product-card__media {
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.06);
+}
+
+.product-card__top-badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.product-card__top-badges > * {
+  pointer-events: auto;
+}
+
+/* CSS-only Wishlist Heart Pop */
+.heart-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.heart-toggle__label {
+  display: inline-grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease-spring), color 0.2s ease, background-color 0.2s ease;
+}
+
+.heart-toggle__label:hover {
+  color: var(--berry);
+  transform: scale(1.08);
+}
+
+.heart-toggle__input:checked + .heart-toggle__label {
+  background: var(--berry);
+  color: var(--white-fixed);
+}
+
+.heart-toggle__input:focus-visible + .heart-toggle__label {
+  outline: 3px solid var(--sunshine);
+  outline-offset: 2px;
+}
+
+.product-card__quick-view {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
+}
+
+.product-card:hover .product-card__quick-view,
+.product-card:focus-within .product-card__quick-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  flex: 1;
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rating__stars {
+  color: var(--sunshine-dark);
+  letter-spacing: 0.04em;
+}
+
+.product-card__title {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__title a:hover {
+  color: var(--berry);
+}
+
+/* Color swatches (CSS-only radio rings) */
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatch__label {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 0 0 1.5px var(--border-strong);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
+}
+
+.swatch__input:checked + .swatch__label {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--berry);
+}
+
+.swatch__input:focus-visible + .swatch__label {
+  outline: 3px solid var(--sunshine);
+  outline-offset: 2px;
+}
+
+.swatch__label--berry { background: var(--berry); }
+.swatch__label--sunshine { background: var(--sunshine); }
+.swatch__label--mint { background: var(--mint); }
+.swatch__label--lavender { background: var(--lavender); }
+.swatch__label--cream { background: #e8d5b7; }
+
+/* One-time purchase / Subscribe & save 15% toggle using :has() and sibling combinators */
+.purchase-toggle {
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+}
+
+.purchase-toggle__option {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: calc(var(--radius-md) - 4px);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.purchase-toggle__input:checked + .purchase-toggle__option {
+  background: var(--surface-card);
+  color: var(--berry);
+  box-shadow: var(--shadow-sm);
+}
+
+.purchase-toggle__input:focus-visible + .purchase-toggle__option {
+  outline: 2px solid var(--sunshine);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.price-row__current {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.price-row__old {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.price-row__sub {
+  display: none;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.product-card:has(.purchase-toggle__input--sub:checked) .price-row__once {
+  display: none;
+}
+
+.product-card:has(.purchase-toggle__input--sub:checked) .price-row__sub {
+  display: flex;
+}
+
+/* ---------- 6. CSS-ONLY :TARGET PANELS (Cart, Search, Wishlist, Quick-View, Gift Finder) ---------- */
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-layer:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-layer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 16, 51, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 42rem);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(1rem) scale(0.98);
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.modal-layer:target .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.drawer-layer:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100vw, 27rem);
+  padding: 1.5rem;
+  background: var(--cream);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.32s var(--ease-smooth);
+}
+
+.drawer-layer:target .drawer-panel {
+  transform: translateX(0);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cart-progress {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+}
+
+.cart-progress__bar {
+  margin-top: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.cart-progress__fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint) 0%, var(--berry) 100%);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.875rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.cart-item__img {
+  width: 4.5rem;
+  height: 5.25rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.quick-view-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .quick-view-grid {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: start;
+  }
+}
+
+.search-form {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.input-field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.input-field::placeholder {
+  color: var(--ink-muted);
+}
+
+/* Native details accordion */
+.accordion-item {
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  padding: 0.875rem 1rem;
+}
+
+.accordion-item summary {
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-item[open] summary {
+  color: var(--berry);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 7. STICKY MOBILE BOTTOM BAR ---------- */
+.mobile-bottom-bar {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 95;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 48rem) {
+  .mobile-bottom-bar {
+    display: none;
+  }
+}
+
+.mobile-bottom-bar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.25rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-bottom-bar__item[aria-current="page"],
+.mobile-bottom-bar__item:hover {
+  background: var(--berry-tint);
+  color: var(--berry);
+}

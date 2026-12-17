@@ -18,6 +18,8 @@ An award-grade, zero-JavaScript e-commerce storefront built exclusively with sem
 ├── favicon.svg                # Vector brand icon
 ├── _headers                   # Netlify & Cloudflare Pages caching/security rules
 ├── .htaccess                  # Apache caching, Brotli/Gzip, ETag & MIME types
+├── vercel.json                # Vercel clean URLs, caching & security headers
+├── .vercelignore              # Excludes non-runtime files from Vercel deploys
 ├── robots.txt                 # Crawler rules & sitemap reference
 ├── sitemap.xml                # Search engine sitemap
 ├── css/
@@ -67,6 +69,9 @@ For transparent hero cutouts (`hero-abacus-*.png/.webp/.avif`), keep the alpha c
 
 ## 4. Deployment
 
+- **Vercel:**
+  - **Git Import:** Set Framework Preset to `Other`, leave Build Command empty, and set Output Directory to `.` (or root). `vercel.json` automatically configures `cleanUrls`, security headers, 1-year immutable caching on `/css/*`, `/fonts/*`, `/images/*`, and edge SWR on HTML.
+  - **CLI:** Run `npx vercel --prod` from the project root.
 - **Cloudflare Pages:** Connect the repository with build command *(none)* and output directory `.` — `_headers` and `404.html` apply automatically.
 - **Netlify:** Drag-and-drop the folder or connect Git with publish directory `.` — `_headers` and `404.html` apply automatically.
 - **GitHub Pages:** Enable Pages on the `main` branch root (`/`). Note: GitHub Pages does not read `_headers`; place behind Cloudflare if custom `Cache-Control` headers are required.

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   TOYDAY DESIGN SYSTEM — BASE, TOKENS, SELF-HOSTED FONTS & DARK MODE
+   ========================================================================== */
+
+/* ---------- 1. SELF-HOSTED FONTS (Fredoka + DM Sans) ---------- */
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/fredoka-500.7d76e4.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/fredoka-600.b62f28.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/fredoka-700.ee61b4.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/dm-sans-400.4ab51e.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/dm-sans-500.19bf19.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/dm-sans-700.35c5ef.woff2") format("woff2");
+}
+
+/* ---------- 2. CSS CUSTOM PROPERTIES (LIGHT THEME) ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* Core brand palette */
+  --berry: #d6246e;
+  --berry-deep: #8e1450;
+  --sunshine: #ffc93c;
+  --sunshine-dark: #d99100;
+  --lavender: #b8a6ff;
+  --mint: #7ee8c7;
+  --cream: #fff8f0;
+  --ink: #1b1033;
+  --white: #ffffff;
+
+  /* Fixed high-contrast tokens for overlaid text/badges */
+  --white-fixed: #ffffff;
+  --ink-fixed: #1b1033;
+
+  /* Semantic surfaces & borders */
+  --ink-muted: #5a4d75;
+  --surface-card: var(--white);
+  --surface-soft: #f7efe6;
+  --surface-shimmer: #fffdf9;
+  --berry-tint: rgba(214, 36, 110, 0.1);
+  --berry-tint-strong: rgba(214, 36, 110, 0.28);
+  --lavender-soft: rgba(184, 166, 255, 0.26);
+  --mint-soft: rgba(126, 232, 199, 0.28);
+  --border-subtle: rgba(27, 16, 51, 0.09);
+  --border-strong: rgba(27, 16, 51, 0.2);
+  --glass-bg: rgba(255, 248, 240, 0.84);
+  --glass-pill: rgba(255, 255, 255, 0.86);
+
+  /* Typography */
+  --font-display: "Fredoka", ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  /* Fluid type scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  --text-hero: clamp(2.65rem, 1.8rem + 3.8vw, 4.75rem);
+  --text-display-bg: clamp(4.5rem, 2.5rem + 10vw, 11.5rem);
+
+  /* 8px spacing & radii */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+
+  --radius-sm: 1rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-pill: 9999px;
+
+  /* Layered soft shadows */
+  --shadow-sm: 0 4px 12px -2px rgba(27, 16, 51, 0.06);
+  --shadow-card: 0 12px 30px -10px rgba(27, 16, 51, 0.08), 0 4px 10px -4px rgba(27, 16, 51, 0.04);
+  --shadow-lg: 0 24px 48px -14px rgba(27, 16, 51, 0.16), 0 8px 18px -6px rgba(214, 36, 110, 0.08);
+
+  /* Easings */
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 3. DARK-MODE VARIANT (prefers-color-scheme: dark) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #140b26;
+    --ink: #fbf5ee;
+    --white: #21153b;
+    --ink-muted: #c7badf;
+    --sunshine-dark: #ffd45e;
+    --surface-card: #21153b;
+    --surface-soft: #2b1d4a;
+    --surface-shimmer: #36255c;
+    --berry-tint: rgba(214, 36, 110, 0.22);
+    --berry-tint-strong: rgba(255, 118, 173, 0.42);
+    --lavender-soft: rgba(184, 166, 255, 0.18);
+    --mint-soft: rgba(126, 232, 199, 0.16);
+    --border-subtle: rgba(255, 248, 240, 0.12);
+    --border-strong: rgba(255, 248, 240, 0.24);
+    --glass-bg: rgba(20, 11, 38, 0.84);
+    --glass-pill: rgba(33, 21, 59, 0.86);
+    --shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 14px 32px -10px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 26px 54px -14px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* ---------- 4. MODERN RESET & BASE ELEMENTS ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 4.5rem;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 48rem) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sunshine);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+
+/* Typography helpers */
+.display-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--berry);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
