@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/(index|shop|about|404)(?:\\.html)?",
+      "source": "/(index|shop|about|404|index\\.html|shop\\.html|about\\.html|404\\.html)",
       "headers": [
         {
           "key": "Cache-Control",
